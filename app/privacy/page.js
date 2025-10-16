@@ -1,0 +1,1 @@
+<main className='container'><h1>Privacy</h1><p className='card'>Replace with your policy.</p></main>

@@ -1,0 +1,3 @@
+import { prisma } from '@/lib/db'
+export async function generateStaticParams(){ const slugs=await prisma.post.findMany({ select:{slug:true}, where:{published:true} }); return slugs.map(s=>({slug:s.slug})) }
+export default async function Post({params}){ const p=await prisma.post.findFirst({ where:{ slug: params.slug } }); if(!p) return <main className='container'><div className='card'>Not found</div></main>; return <main className='container'><h1>{p.title}</h1><div dangerouslySetInnerHTML={{__html:p.content||''}} /></main> }

@@ -1,0 +1,1 @@
+<main className='container'><h1>Terms</h1><p className='card'>Replace with your terms.</p></main>

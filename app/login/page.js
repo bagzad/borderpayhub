@@ -1,0 +1,5 @@
+'use client'
+import { useState } from 'react'
+export default function Login(){const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [msg,setMsg]=useState('')
+async function onSubmit(e){ e.preventDefault(); setMsg(''); const res = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})}); if(res.ok){ location.href='/dashboard' } else { setMsg('登录失败') } }
+return <main className='container'><div className='card' style={{maxWidth:420}}><h1>管理员登录</h1><form onSubmit={onSubmit}><label>邮箱<input value={email} onChange={e=>setEmail(e.target.value)} /></label><label>密码<input type='password' value={password} onChange={e=>setPassword(e.target.value)} /></label><button className='btn' type='submit'>登录</button></form><p style={{color:'#ffb4b4'}}>{msg}</p><p style={{opacity:.8}}>默认账号/密码取自 .env 的 ADMIN_EMAIL / ADMIN_PASSWORD</p></div></main> }

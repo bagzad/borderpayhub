@@ -1,0 +1,1 @@
+export default function FeeCalc(){return <main className='container'><h1>手续费计算器（示例）</h1><p className='card'>读取 /api/tools 预设（如 ACH/FPS/SEPA）进行费用估算。可在后台维护 JSON。</p></main>}

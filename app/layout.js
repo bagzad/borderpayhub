@@ -1,0 +1,3 @@
+import './globals.css'
+export const metadata={title:'Border Pay Hub',description:'Cross-border payment tools & insights'}
+export default function RootLayout({children}){return(<html lang='en'><body><header className='container'><a href='/' style={{fontWeight:800,fontSize:'20px'}}>BorderPayHub</a> <span style={{opacity:.7,marginLeft:8}}>— tools & comparisons</span></header>{children}<footer className='container'><div className='card'>© 2025 BorderPayHub · <a href='/privacy'>Privacy</a> · <a href='/terms'>Terms</a></div>{process.env.NEXT_PUBLIC_COOKIEYES_ID ? <script async src={`https://cdn-cookieyes.com/client_data/${process.env.NEXT_PUBLIC_COOKIEYES_ID}/script.js`}></script> : null}</footer></body></html>) }

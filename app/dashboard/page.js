@@ -1,0 +1,3 @@
+import { isAuthed } from '@/lib/auth'
+import Link from 'next/link'
+export default function Dash(){ if(!isAuthed()) return <main className='container'><div className='card'><h2>未登录</h2><a className='btn' href='/login'>去登录</a></div></main>; return <main className='container'><h1>仪表盘</h1><div className='card'><ul><li><Link href='/dashboard/posts'>文章管理</Link></li><li><Link href='/dashboard/providers'>服务商管理</Link></li><li><Link href='/dashboard/tools'>工具配置</Link></li></ul></div></main> }

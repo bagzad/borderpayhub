@@ -1,0 +1,1 @@
+export default function Chooser(){return <main className='container'><h1>服务商选型对比（示例）</h1><p className='card'>从 /api/providers 读取数据，按关键词/用途/主体过滤展示。</p></main>}

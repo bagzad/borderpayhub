@@ -1,0 +1,5 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+model Post { id String @id @default(cuid()) slug String @unique title String excerpt String? content String? published Boolean @default(false) updatedAt DateTime @updatedAt createdAt DateTime @default(now()) }
+model Provider { id String @id @default(cuid()) name String kycLevel String? regions String? entities String? uses String? feeModel String? fx String? eta String? updatedAt DateTime @updatedAt createdAt DateTime @default(now()) }
+model ToolItem { id String @id @default(cuid()) name String key String @unique config Json updatedAt DateTime @updatedAt createdAt DateTime @default(now()) }

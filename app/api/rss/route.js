@@ -1,0 +1,3 @@
+import { prisma } from '@/lib/db'
+export const revalidate=3600
+export async function GET(){ const posts=await prisma.post.findMany({ where:{published:true}, orderBy:{updatedAt:'desc'}, take:50 }); const items=posts.map(p=>`<item><title>${p.title}</title><link>${process.env.SITE_URL||''}/blog/${p.slug}</link><pubDate>${new Date(p.updatedAt).toUTCString()}</pubDate></item>`).join(''); const xml=`<?xml version='1.0' encoding='UTF-8'?><rss version='2.0'><channel><title>BorderPayHub</title><link>${process.env.SITE_URL||''}</link>${items}</channel></rss>`; return new Response(xml,{headers:{'Content-Type':'application/xml'}}) }
